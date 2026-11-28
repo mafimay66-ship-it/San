@@ -33,7 +33,13 @@ jobs:
       - name: Setup Capacitor Android
         run: |
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "MyGame" "com.mygame.app" --web-dir=dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.mygame.app",
+            "appName": "MyGame",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
 
       - name: Setup Java 17
